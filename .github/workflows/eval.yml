@@ -1,0 +1,38 @@
+name: Agent quality gate
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 06-lab-complete/benchmark-observability/develop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Evaluate agent v2
+        env:
+          AGENT_VERSION: v2
+          MOCK_ERROR_RATE: "0"
+          MOCK_SLOW_RATE: "0"
+        run: |
+          python app.py &
+          agent_pid=$!
+          trap 'kill "$agent_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do
+            if curl --silent --fail http://localhost:8000/health > /dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          curl --silent --show-error --fail http://localhost:8000/health
+          python eval/run_eval.py --url http://localhost:8000 --min-accuracy 0.85
