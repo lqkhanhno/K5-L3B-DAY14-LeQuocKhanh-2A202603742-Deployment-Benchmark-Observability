@@ -633,7 +633,7 @@ COPY main.go .
 RUN go build -o myapp .
 ```
 
-Nếu đảo ngược (source trước, dependencies sau), sửa một dòng code cũng làm cài lại toàn bộ dependencies. Xem ví dụ đầy đủ tại [`Dockerfile_examples/`](Dockerfile_examples/) (Go) và [`02-docker/layer-order/`](02-docker/layer-order/) (Python).
+Nếu đảo ngược (source trước, dependencies sau), sửa một dòng code cũng làm cài lại toàn bộ dependencies. Xem ví dụ đầy đủ tại [`02-docker/layer-order/`](02-docker/layer-order/) (Go) và [`02-docker/develop/`](02-docker/develop/) (Python/FastAPI).
 
 ### Use .dockerignore
 

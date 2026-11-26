@@ -42,6 +42,8 @@ K5-L3-Day14-Deployment-Agent-Benchmark-Observability/
 │
 ├── 02-docker/                      # Section 2: Containerization
 │   ├── develop/                      #   Dockerfile đơn giản
+│   ├── layer-order/                  #   Ví dụ Go về thứ tự build layers
+│   ├── multi-stages/                 #   Ví dụ Go về multi-stage build
 │   └── production/                   #   Multi-stage + Docker Compose stack
 │
 ├── 03-cloud-deployment/            # Section 3: Cloud Options
@@ -62,11 +64,6 @@ K5-L3-Day14-Deployment-Agent-Benchmark-Observability/
 │   └── benchmark-observability/      #   Part 7: Benchmark & Observability
 │       ├── develop/                  #     Metrics + load test + eval (chạy local)
 │       └── production/               #     Prometheus + Grafana + Jaeger + Locust
-│
-├── Dockerfile_examples/            # Ví dụ Dockerfile (Go) + thứ tự layers
-│   ├── Dockerfile                    #   Single-stage, COPY . . (chưa tối ưu)
-│   ├── Dockerfile.deps-first         #   Dependencies trước, source sau (tối ưu)
-│   └── Dockerfile.source-first       #   Source trước, dependencies sau (không tối ưu)
 │
 └── utils/                          # Mock LLM dùng chung (không cần API key)
 ```

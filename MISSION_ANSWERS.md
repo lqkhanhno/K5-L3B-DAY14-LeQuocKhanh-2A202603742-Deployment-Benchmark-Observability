@@ -199,7 +199,7 @@ cd 06-lab-complete
 python check_production_ready.py
 ```
 
-Chạy script gốc trong WSL2, Python 3.11.18, Docker Engine 29.9.3 và Redis tạm do script khởi động. Ảnh Docker đạt 273 MB theo đơn vị hiển thị của script. Request đang chạy còn trả 200 khi gửi SIGTERM. `docker stop` kết thúc với exit code 0 sau 0,8 giây.
+Chạy script gốc trong WSL2, Python 3.11.18, Docker Engine 29.9.3 và Redis tạm do script khởi động. Trên Windows, kiểm tra `docker info` và `docker compose version` trong Ubuntu trước khi chạy script. Ảnh Docker đạt 273 MB theo đơn vị hiển thị của script. Request đang chạy còn trả 200 khi gửi SIGTERM. `docker stop` kết thúc với exit code 0 sau 0,8 giây.
 
 ```text
   📋 Checklist Deliverable
@@ -227,5 +227,6 @@ Chạy script gốc trong WSL2, Python 3.11.18, Docker Engine 29.9.3 và Redis t
 | Đọc các tệp Markdown và hoàn thành Day 14 | Đối chiếu tài liệu K5 với code, xây agent với Redis, lập báo cáo và giải thích các câu hỏi. | Codex triển khai từ scaffold, đối chiếu từng hành vi với script chấm gốc và chạy request thật cho các phần thực hành. |
 | Hoàn thành benchmark và observability | Đo hiệu năng, eval, bổ sung hai câu trả lời còn thiếu và cấu hình quality gate. | Codex lưu JSON/CSV từ các lệnh gốc và kiểm tra với golden dataset nguyên bản. Báo cáo ghi rõ các điều kiện đo. |
 | Triển khai agent lên cloud | Chuẩn bị config, thử Railway rồi triển khai Render. | Người nộp đăng nhập hai nền tảng và cung cấp ảnh dashboard Render. Codex xác thực Blueprint, tạo service Render, chạy bốn request public và ghi kết quả thật vào `DEPLOYMENT.md`. |
+| Hướng dẫn chạy lại và rà hồ sơ cá nhân | Giải thích cách đọc kết quả Swagger, chẩn đoán lỗi Docker trong WSL và đối chiếu các tệp nộp với checklist. | Người nộp tự gọi `POST /ask` trên Swagger và xác nhận HTTP 200. Codex sửa script hỗ trợ chạy cục bộ và chạy lại bài chấm gốc trong WSL2. |
 
 Phần mã, nội dung trả lời và các phép đo trong lần chạy này có hỗ trợ của Codex. Bảng trên ghi lại các bước thực sự đã thực hiện.

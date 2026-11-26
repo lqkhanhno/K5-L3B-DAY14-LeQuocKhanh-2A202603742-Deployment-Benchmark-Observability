@@ -24,10 +24,10 @@ Agent v2 sau khi sửa KB. Mỗi dòng là một lượt 300 request, với `MOC
 
 | Concurrency | RPS | p50 (ms) | p95 (ms) | p99 (ms) | Error rate | SLO |
 | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| 1 | 4,37 | 200,1 | 236,9 | 1.679,2 | 1,00% | PASS |
-| 10 | 38,59 | 202,6 | 282,7 | 1.712,3 | 1,67% | PASS |
-| 50 | 42,87 | 388,3 | 3.493,1 | 5.158,8 | 1,33% | FAIL |
-| 100 | 33,44 | 1.991,4 | 6.637,2 | 8.397,1 | 0,33% | FAIL |
+| [1](reports/load_v2_c1.json) | 4,37 | 200,1 | 236,9 | 1.679,2 | 1,00% | PASS |
+| [10](reports/load_v2_c10.json) | 38,59 | 202,6 | 282,7 | 1.712,3 | 1,67% | PASS |
+| [50](reports/load_v2_c50.json) | 42,87 | 388,3 | 3.493,1 | 5.158,8 | 1,33% | FAIL |
+| [100](reports/load_v2_c100.json) | 33,44 | 1.991,4 | 6.637,2 | 8.397,1 | 0,33% | FAIL |
 
 RPS tăng mạnh từ concurrency 1 lên 10, tăng ít ở 50 rồi giảm ở 100. Ở 50 và 100, p50 tăng cùng p95, cho thấy độ trễ lan ra nhiều request, vượt ảnh hưởng của vài mẫu mock chậm đơn lẻ. Client và agent đều chạy trên cùng máy lab, trong khi Docker đang thực hiện các tác vụ setup. Phép đo gộp chi phí của client, event loop và hệ điều hành nên chưa định vị được tài nguyên bão hòa.
 
@@ -37,9 +37,9 @@ Ba lượt riêng, cùng 300 request, concurrency 20, `MOCK_ERROR_RATE=0.01`. Kh
 
 | `MOCK_SLOW_RATE` | Avg (ms) | p95 (ms) | p99 (ms) |
 | ---: | ---: | ---: | ---: |
-| 0 | 207,2 | 275,3 | 317,0 |
-| 0,03 | 252,4 | 258,6 | 1.699,5 |
-| 0,1 | 322,9 | 1.689,7 | 1.715,1 |
+| [0](reports/load_v2_slow_0.json) | 207,2 | 275,3 | 317,0 |
+| [0,03](reports/load_v2_slow_0.03.json) | 252,4 | 258,6 | 1.699,5 |
+| [0,1](reports/load_v2_slow_0.1.json) | 322,9 | 1.689,7 | 1.715,1 |
 
 Ở mức 3%, p99 nhảy từ 317,0 lên 1.699,5 ms, còn p95 vẫn thuộc nhóm request nhanh trong mẫu. Ở mức 10%, nhóm chậm đủ lớn để kéo cả p95 lên 1.689,7 ms dù trung bình chỉ 322,9 ms. Dùng p95 để đặt SLO chính, đồng thời theo dõi p99 để nhận ra các sự cố hiếm hơn.
 

@@ -45,6 +45,12 @@ curl -sS -o /dev/null -w '%{http_code}\n' -X POST "$BASE/ask" \
 
 Đã kiểm từ URL công khai lúc **14:45:01 GMT+7 ngày 26/11/2026**. Các phép kiểm tương ứng qua Docker Compose local cũng trả **200 / 200 / 401 / 200**. Local trả **422** với key đúng và câu hỏi rỗng.
 
+### Tự kiểm bằng Swagger
+
+Trong [Swagger của agent](https://day14-agent-m5u5.onrender.com/docs), dùng **Try it out** rồi **Execute** để gọi `GET /health`, `GET /ready` và `POST /ask`. Với `/ask`, gửi JSON `{"question":"What is Docker?"}`. Lần gọi chưa xác thực trả 401. Bấm **Authorize** rồi nhập API key lấy từ **Environment** của service để kiểm tra lần gọi có xác thực.
+
+Người nộp đã tự gọi `POST /ask` có xác thực qua Swagger và nhận **HTTP 200** cùng hai trường `question` và `answer`.
+
 ## Ảnh xác minh cloud
 
 - [Dashboard Render](screenshots/dashboard.png) — `day14-agent` Deployed và `day14-redis` Available.

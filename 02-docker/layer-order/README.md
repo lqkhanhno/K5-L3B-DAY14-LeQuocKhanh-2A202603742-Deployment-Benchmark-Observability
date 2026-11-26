@@ -3,7 +3,7 @@
 Ứng dụng Go đơn giản (HTTP server) dùng để minh họa ảnh hưởng của thứ tự layers trong Dockerfile lên Docker build cache.
 
 ```text
-Dockerfile_examples/
+02-docker/layer-order/
 ├── Dockerfile               # Single-stage, COPY . . (chưa tối ưu)
 ├── Dockerfile.deps-first    # Dependencies trước, source sau (tối ưu)
 ├── Dockerfile.source-first  # Source trước, dependencies sau (không tối ưu)
@@ -16,10 +16,10 @@ Dockerfile_examples/
 
 ## 1. Build ba image
 
-Cần Docker đang chạy. Từ thư mục `Dockerfile_examples/`:
+Mở Docker Desktop và chạy lệnh dưới đây từ thư mục gốc của repo.
 
 ```bash
-cd Dockerfile_examples
+cd 02-docker/layer-order
 
 # Image gốc: COPY . . gom tất cả vào một bước
 docker build --progress=plain -t myapp:single .
@@ -116,6 +116,6 @@ Lịch sử hiển thị từ bước mới nhất về cũ nhất, bao gồm c�
 
 ---
 
-Xem thêm: [demo Python với FastAPI](../02-docker/layer-order/README.md) để so sánh cùng nguyên tắc với `requirements.txt` + `pip install`.
+Xem thêm: [demo Python với FastAPI](../develop/) để so sánh cùng nguyên tắc với `requirements.txt` + `pip install`.
 
 Tham khảo: [Docker — tối ưu thứ tự layers](https://docs.docker.com/build/cache/optimize/), [cache invalidation](https://docs.docker.com/build/cache/invalidation/).

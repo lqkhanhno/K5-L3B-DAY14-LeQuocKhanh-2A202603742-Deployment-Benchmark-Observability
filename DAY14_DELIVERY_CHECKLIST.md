@@ -1,8 +1,8 @@
 #  Delivery Checklist — Day 14 Lab Submission
 
-> **Student Name:** _________________________  
-> **Student ID:** _________________________  
-> **Date:** _________________________
+> **Thông tin sinh viên và ngày chạy** — xem đầu [BENCHMARK_REPORT.md](BENCHMARK_REPORT.md).
+>
+> **Hồ sơ cá nhân** — [MISSION_ANSWERS.md](MISSION_ANSWERS.md) · [DEPLOYMENT.md](DEPLOYMENT.md) · [BENCHMARK_REPORT.md](BENCHMARK_REPORT.md).
 
 ---
 
