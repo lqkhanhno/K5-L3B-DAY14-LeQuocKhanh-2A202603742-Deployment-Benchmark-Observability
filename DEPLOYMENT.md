@@ -56,3 +56,4 @@ Người nộp đã tự gọi `POST /ask` có xác thực qua Swagger và nhậ
 - [Dashboard Render](screenshots/dashboard.png) — `day14-agent` Deployed và `day14-redis` Available.
 - [Service đang chạy](screenshots/running.png) — Swagger gọi `/health` trên domain công khai và nhận 200.
 - [Kết quả kiểm thử](screenshots/test.png) — bốn mã HTTP ghi trực tiếp từ các lệnh curl trên URL công khai, trình bày lại thành bảng.
+- [Swagger trả 200](screenshots/test-swagger-200.png) — kết quả tự kiểm tra `POST /ask` với câu hỏi về Docker.
